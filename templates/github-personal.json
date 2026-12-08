@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "name": "GitHub — official remote MCP (personal OAuth)",
+  "description": "Private disabled entry. Configure individual OAuth and validate granted access before enabling. No credential included.",
+  "createdAt": "2026-12-08T00:00:00Z",
+  "servers": {
+    "github-personal": {
+      "type": "streamable-http",
+      "url": "https://api.githubcopilot.com/mcp/x/all",
+      "enabled": false,
+      "visibility": "private",
+      "oauth": {
+        "identityMode": "personal"
+      }
+    }
+  },
+  "groups": [],
+  "requiredEnvVars": []
+}

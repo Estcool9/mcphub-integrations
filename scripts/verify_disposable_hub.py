@@ -66,7 +66,22 @@ def main():
         raise RuntimeError("Personal OAuth configuration was not retained")
     if config.get("url") != "https://api.githubcopilot.com/mcp/x/all":
         raise RuntimeError("Unexpected upstream URL")
-    print("Disposable API registration verified; no provider credentials or real accounts used.")
+    template = json.loads((Path(__file__).resolve().parents[1] / "templates" / "github-personal.json").read_text())
+    template_name = next(iter(template["servers"]))
+    if "--verify-only" not in sys.argv:
+        status, result = request("POST", "/api/templates/import", template, token)
+        if status != 200 or result.get("data", {}).get("serversCreated") != 1:
+            raise RuntimeError("Native template import failed")
+        status, result = request("POST", "/api/templates/import", template, token)
+        if status not in (200, 400) or result.get("data", {}).get("serversCreated") != 0 or result.get("data", {}).get("serversSkipped") != 1:
+            raise RuntimeError("Native template duplicate was not skipped")
+    status, result = request("GET", "/api/servers/" + template_name, token=token)
+    cfg = result.get("data", {}).get("config", {})
+    if status != 200 or cfg.get("enabled") is not False or cfg.get("visibility") != "private":
+        raise RuntimeError("Native template did not retain disabled/private state")
+    if cfg.get("oauth", {}).get("identityMode") != "personal" or cfg.get("url") != config.get("url"):
+        raise RuntimeError("Native template authentication or URL changed")
+    print("Disposable API registration and native template import verified; no provider credentials or real accounts used.")
 
 
 if __name__ == "__main__":

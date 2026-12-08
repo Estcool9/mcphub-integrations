@@ -1,8 +1,16 @@
 # MCPHub Integrations
 
-Catalogue communautaire d'intégrations facultatives pour [MCPHub officiel](https://github.com/samanhappy/mcphub). Chaque connecteur peut évoluer indépendamment. Le fork du cœur est [Estcool9/mcphub](https://github.com/Estcool9/mcphub).
+Catalogue communautaire d'intégrations facultatives pour [MCPHub officiel](https://github.com/samanhappy/mcphub). Chaque connecteur peut évoluer indépendamment. Le [fork du cœur](https://github.com/Estcool9/mcphub) est réservé aux correctifs moteur et aux contributions amont. L'image officielle reste le choix par défaut.
 
 **État : développement, pas encore une distribution stable.** Le planificateur fonctionne hors ligne. L'installation de GitHub crée uniquement une entrée privée et désactivée; l'authentification et l'activation restent explicites. Google Workspace et Overleaf ont des procédures dédiées.
+
+## Installation native (sans script)
+
+Dans MCPHub, ouvre **Market → Registry (Official)** et cherche `io.github.github/github-mcp-server`, `io.github.mhmdaskari/overleaf-web-mcp` ou `io.github.taylorwilsdon/workspace-mcp`. [Guide détaillé et limites](docs/marketplace.md).
+
+Pour GitHub : [télécharger le modèle JSON](templates/github-personal.json), puis **Groups → Import template**. Le serveur est privé et désactivé ; configure OAuth personnel puis active-le. Google et Overleaf multi-utilisateurs gardent leurs procédures séparées. Aucun fork n'est nécessaire pour installer les connecteurs.
+
+## CLI facultative
 
 ```sh
 git clone https://github.com/Estcool9/mcphub-integrations.git

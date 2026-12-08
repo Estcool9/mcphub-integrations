@@ -1,12 +1,16 @@
 # MCPHub Integrations
 
-Community deployment recipes and a small, dependency-free installation planner for [MCPHub](https://github.com/samanhappy/mcphub). Optional integrations, independent service lifecycles, private-by-default registration, and reproducible verification.
+Marketplace-first compatibility recipes and an optional, dependency-free installation planner for [MCPHub](https://github.com/samanhappy/mcphub). Optional integrations, independent service lifecycles, private-by-default registration, and reproducible verification.
 
 [Français](README.fr.md) · [Agent handover](AGENTS.md) · [Roadmap](ROADMAP.md) · [Fork](https://github.com/Estcool9/mcphub)
 
 **Status: development / pre-release.** The catalogue and planner are implemented; an authenticated integration is supported only after the checks in the compatibility matrix pass. No credentials, private deployment inventory or production data belong here.
 
-## Quick start
+## Quick start (official MCPHub)
+
+**No fork or additional marketplace is required.** Start with [the native Marketplace guide](docs/marketplace.md). For GitHub, [download the native JSON template](templates/github-personal.json) and import it in **Groups → Import template**. Configure your own OAuth before enabling. Google Workspace and Overleaf have existing official-registry entries; shared OAuth deployments need their own validated recipes.
+
+## Optional operator CLI
 
 Requirements: Python 3.11+; Docker Compose v2 for container recipes. Use MCPHub 1.3.8 as the initial compatibility target.
 

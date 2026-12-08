@@ -61,6 +61,7 @@ jobs:
           docker exec catalogue-hub-smoke mkdir -p /tmp/catalog
           docker cp scripts catalogue-hub-smoke:/tmp/catalog/scripts
           docker cp integrations catalogue-hub-smoke:/tmp/catalog/integrations
+          docker cp templates catalogue-hub-smoke:/tmp/catalog/templates
           docker exec catalogue-hub-smoke python3 /tmp/catalog/scripts/verify_disposable_hub.py
           docker restart catalogue-hub-smoke >/dev/null
           ready

@@ -5,6 +5,10 @@
 2. Check current git status, current branch and recent commits. Read the integration manifest and README before changes.
 3. Pick one bounded task from ROADMAP.md; do not mark it complete until its acceptance checks run. Record unfinished work and evidence in docs/HANDOVER.md.
 
+## Marketplace-first policy
+- Use the existing MCPHub Market / official MCP Registry and native template import before adding custom installer code. Read docs/marketplace.md. Do not create a second marketplace or require the fork for a connector install.
+- Prefer official images and upstream PRs; keep any fork-only production exception temporary and evidence-based. Registry metadata and local package installation do not establish multi-user OAuth isolation.
+
 ## Source of truth
 - MCPHub upstream: https://github.com/samanhappy/mcphub; initial target tag v1.3.8. Use versioned upstream docs/API, not guesses about fields.
 - Fork: https://github.com/Estcool9/mcphub. Preserve upstream license and instructions; do not duplicate hub source here.

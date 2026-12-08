@@ -32,3 +32,7 @@ MCPHub branch revision 063f34646e0ac939b17c93e070ffa7fb3c39f9e6 adds safe person
 ## Official GitHub full-tool catalogue (2026-12-08)
 
 The registration manifest now uses the documented GitHub remote full-tool endpoint `https://api.githubcopilot.com/mcp/x/all`. Offline tests and disposable API checks cover the updated exact URL. No live MCPHub server or ChatGPT plugin permission was changed; existing connections require an administrator to update the endpoint and verify individual consent. All existing access controls remain in effect. See integrations/github/README.md for migration and the official image alternative.
+
+## Marketplace-first decision (2026-12-08)
+
+Inspected upstream v1.3.8 at 68bddaa9272e2ab558efb965cee5d10b2694116a and queried the official Registry: GitHub, Overleaf Web MCP 1.5.0, and Taylor Wilsdon workspace-mcp 2.7.1 are already indexed. PyPI has workspace-mcp 2.9.0. The official registry install form mishandles positional package arguments (Overleaf serve), so the guide documents correction; a focused upstream change is a follow-up. Native template import supports disabled/private personal OAuth and skips existing names. Added a GitHub template and CI exercise of the real native import endpoint (including duplicate and restart checks); verify the new CI before claiming it passed. See docs/marketplace.md. The catalogue is now an optional compatibility/deployment guide, not a second registry; official MCPHub is the default target. No public registration, live OAuth, or production switch is claimed.

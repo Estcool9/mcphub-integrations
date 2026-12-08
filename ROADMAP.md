@@ -15,7 +15,7 @@
 - [ ] Implement missing GitHub admin operations as a separately authenticated native MCP server, with per-operation schemas, least privilege, dry-run where meaningful and tests. No GitHub Actions workaround.
 - [ ] Add further integrations only with maintainers and acceptance tests.
 
-## Phase 3 — gateway fork
+## Phase 3 — upstream-first gateway maintenance (fork only if required)
 - [ ] Port production fixes to upstream TypeScript with regression tests (catalog transient failures, OAuth concurrency, atomic persistence). Remove patches already fixed upstream.
 - [ ] Compare upstream 1.3.8 with patched candidate using isolated fixtures and real test accounts.
 - [ ] Sync upstream releases via reviewed PRs; no forced overwrite. Keep upstream license and original agent instructions.
@@ -23,6 +23,10 @@
 - [ ] Promote only verified images to stable; protect branch and promotion environment. Keep prior digest for rollback.
 - [ ] Test Watchtower with disposable container, then rehearse backup/restore and approve production migration.
 
-## Phase 4 — user experience
-- [ ] Propose catalogue metadata/installation UI to upstream; build a small optional UI only if upstream cannot support it.
+## Phase 4 — marketplace-first user experience
+- [x] Audit the official Registry, native templates and current installation form; document existing GitHub, Workspace and Overleaf entries.
+- [x] Provide a private, disabled native GitHub JSON template and bilingual instructions. Its integration CI must still pass.
+- [ ] Submit a focused upstream fix for positional registry arguments (separate from core reliability PR); verify other registry schemas before extending the installer.
+- [ ] Publish a distinct adapter to the official Registry only after package ownership, release and live-account validation. Do not duplicate existing listings.
+- [ ] Prefer official image after staged regression/compatibility checks; maintain the fork only while a confirmed core bug requires it.
 - [ ] Add bilingual end-to-end quick starts, release notes, contributor templates and anonymous diagnostic export.
