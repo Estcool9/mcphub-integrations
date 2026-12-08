@@ -20,3 +20,11 @@ Catalogue commit 9fa94686478e1e6745c65347f37c6132ada68aeb: 13/13 offline Python 
 - This catalogue change adds a real isolated dashboard API registration check against both the upstream baseline and the candidate, including denial of anonymous dashboard requests, duplicate rejection and restart persistence; it also builds the pinned Workspace image. Inspect CI results before claiming success. No provider OAuth consent is simulated as a real login.
 
 The repository review/merge operations remain gated by the GitHub confirmation interface. The candidate builds are not stable publication or a production rollout.
+
+## Verified integration evidence
+
+[Catalogue CI run 48015960080](https://github.com/Estcool9/mcphub-integrations/actions/runs/48015960080) passed all jobs for commit 2531a58d505188dd8f55dae6071d36603f5de7da. This verifies disabled/private personal-OAuth GitHub entry registration using the actual dashboard API, duplicate refusal, anonymous denial and restart persistence on disposable containers for upstream v1.3.8 and fork revision 81822621bf20f5596e3eb3dcf0dff87ad810976b. It also builds the exact Workspace v2.9.0 image and imports its CLI without network. This does not verify provider OAuth, real tool calls, live account separation, package publication or production migration.
+
+The Overleaf portability branch revision 73d146674ab37c3e5fc441bdfca78332cc094e4e passed both image builds, bridge health, runtime checks and synthetic HTTP callback tests ([run 48015410664](https://github.com/Estcool9/overleaf-mcp-quickstart/actions/runs/48015410664)). The existing main pin remains unchanged until review/merge. Do not equate synthetic identities with provider-authenticated isolation.
+
+MCPHub branch revision 063f34646e0ac939b17c93e070ffa7fb3c39f9e6 adds safe personal OAuth error classification; focused tests, including upstream OAuth concurrency, compilation and lint passed ([run 48016140314](https://github.com/Estcool9/mcphub/actions/runs/48016140314)); check its image job separately. Review and merge both topic branches before launching candidate publication. No stable image or production migration is authorized by CI alone.

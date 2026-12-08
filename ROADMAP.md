@@ -4,11 +4,13 @@
 - [x] Define modular architecture, manifest format, documentation and safety contract.
 - [x] Add offline plan/validate commands and explicit private, disabled GitHub registration.
 - [x] Pin Google Workspace and Overleaf sources; add operator recipes.
-- [ ] Verify CI results and real registration against disposable MCPHub 1.3.8.
+- [x] Verify CI results and real registration against disposable MCPHub 1.3.8 and community revision 81822621 (including restart persistence).
 
 ## Phase 2 — verified integrations
-- [ ] Google: build pinned upstream Dockerfile; configure native OAuth HTTPS with test Google Cloud project; verify two distinct users, separate accounts, token refresh, revoke/reconnect, scopes and redirects.
-- [ ] Overleaf: build existing adapter and portable image from pinned source; test callback and two independent principals on a supported test instance. Keep the two modes in one repo.
+- [x] Google: build pinned upstream Dockerfile and check CLI in isolation.
+- [ ] Google: configure native OAuth HTTPS with test Google Cloud project; verify two distinct users, separate accounts, token refresh, revoke/reconnect, scopes and redirects.
+- [x] Overleaf: build both images and test synthetic HTTP callbacks on the portability branch.
+- [ ] Overleaf: merge branch, update pin and verify live callback and two independent principals on a supported test instance. Keep the two modes in one repo.
 - [ ] GitHub: compare official modern and legacy negotiation; test catalog discovery outage and permission denial; merge a disposable PR with expected HEAD SHA; verify exactly one write.
 - [ ] Implement missing GitHub admin operations as a separately authenticated native MCP server, with per-operation schemas, least privilege, dry-run where meaningful and tests. No GitHub Actions workaround.
 - [ ] Add further integrations only with maintainers and acceptance tests.
