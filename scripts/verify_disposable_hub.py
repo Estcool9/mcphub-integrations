@@ -27,7 +27,12 @@ def request(method, path, body=None, token=None):
         with opener.open(req, timeout=15) as result:
             return result.status, json.loads(result.read(1048576))
     except urllib.error.HTTPError as error:
-        return error.code, {}
+        # The native importer returns structured duplicate details with HTTP 400.
+        try:
+            body = json.loads(error.read(1048576))
+        except (ValueError, OSError):
+            body = {}
+        return error.code, body
 
 
 def main():
