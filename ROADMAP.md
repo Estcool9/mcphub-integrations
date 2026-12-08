@@ -25,7 +25,7 @@
 
 ## Phase 4 — marketplace-first user experience
 - [x] Audit the official Registry, native templates and current installation form; document existing GitHub, Workspace and Overleaf entries.
-- [x] Provide a private, disabled native GitHub JSON template and bilingual instructions. Its integration CI must still pass.
+- [x] Provide a private, disabled native GitHub JSON template and bilingual instructions. Local isolated official-image integration check passed; confirm the CI matrix separately.
 - [ ] Submit a focused upstream fix for positional registry arguments (separate from core reliability PR); verify other registry schemas before extending the installer.
 - [ ] Publish a distinct adapter to the official Registry only after package ownership, release and live-account validation. Do not duplicate existing listings.
 - [ ] Prefer official image after staged regression/compatibility checks; maintain the fork only while a confirmed core bug requires it.

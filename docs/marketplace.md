@@ -4,6 +4,8 @@ Use the official MCPHub image by default. The project already integrates the pub
 
 ## 1. Find an existing integration
 
+The three tabs are distinct: **MCPHub Registry** is the hosted community catalogue at https://www.mcphub.app/registry (including indexed official entries and reviewed community submissions); **Local Installation (MCPM)** reads the bundled servers.json catalogue; **Registry (Official)** queries registry.modelcontextprotocol.io. Use the existing catalogues before creating a new listing. The hosted MCPHub Registry has a Submit MCP server flow after sign-in; its maintainers review submissions. The official MCP Registry uses its own authenticated publisher. Neither requires maintaining a Hub fork.
+
 In MCPHub, open **Market → Registry (Official)**. Search the exact server name, choose a reviewed version, and inspect its repository and package before installation.
 
 | Integration | Registry name (verified 2026-12-08) | Recommended deployment |
@@ -33,6 +35,10 @@ The registry entry is for stdio; a shared headless installation requires its own
 ## 5. Publish new community MCPs
 
 If an upstream server is already registered, improve its metadata or compatibility upstream instead of duplicating its entry. For a genuinely distinct reusable adapter, publish its own audited, versioned package (npm/PyPI or OCI) and a credential-free `server.json`. Use the official [MCP Registry publishing guide](https://modelcontextprotocol.io/registry/quickstart) and the publisher's authenticated namespace. A self-hosted HTTP service should be documented as a deployment recipe; do not register an operator's private hostname as a public remote service. Registry publication requires namespace/package ownership and an actual published artifact. No publication is claimed by this document.
+
+## Verified native import
+
+Catalogue revision 6757eb9f79c8b30d72f4ff7536f166fe76a3cdb0: 14/14 offline tests succeeded, then a disposable official `samanhappy/mcphub:1.3.8` container with no network or production mounts accepted the native template, preserved its private/disabled personal OAuth configuration, refused the duplicate, and retained settings after restart. The container was removed. Actual OAuth consent and tool calls through this newly imported entry are not part of this test.
 
 ## 6. Maintenance
 

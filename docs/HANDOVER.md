@@ -36,3 +36,7 @@ The registration manifest now uses the documented GitHub remote full-tool endpoi
 ## Marketplace-first decision (2026-12-08)
 
 Inspected upstream v1.3.8 at 68bddaa9272e2ab558efb965cee5d10b2694116a and queried the official Registry: GitHub, Overleaf Web MCP 1.5.0, and Taylor Wilsdon workspace-mcp 2.7.1 are already indexed. PyPI has workspace-mcp 2.9.0. The official registry install form mishandles positional package arguments (Overleaf serve), so the guide documents correction; a focused upstream change is a follow-up. Native template import supports disabled/private personal OAuth and skips existing names. Added a GitHub template and CI exercise of the real native import endpoint (including duplicate and restart checks); verify the new CI before claiming it passed. See docs/marketplace.md. The catalogue is now an optional compatibility/deployment guide, not a second registry; official MCPHub is the default target. No public registration, live OAuth, or production switch is claimed.
+
+### Native import evidence
+
+Revision 6757eb9f79c8b30d72f4ff7536f166fe76a3cdb0: 14 offline tests passed and the actual template import, duplicate skip and restart persistence succeeded on a disposable `samanhappy/mcphub:1.3.8` container. It ran without network, real credentials or production mounts and was removed. The hosted MCPHub Registry supports reviewed community submissions after sign-in; official MCP Registry uses its separate namespace publisher. No submission yet. No production service was replaced.
