@@ -28,3 +28,7 @@ The repository review/merge operations remain gated by the GitHub confirmation i
 The Overleaf portability branch revision 73d146674ab37c3e5fc441bdfca78332cc094e4e passed both image builds, bridge health, runtime checks and synthetic HTTP callback tests ([run 48015410664](https://github.com/Estcool9/overleaf-mcp-quickstart/actions/runs/48015410664)). The existing main pin remains unchanged until review/merge. Do not equate synthetic identities with provider-authenticated isolation.
 
 MCPHub branch revision 063f34646e0ac939b17c93e070ffa7fb3c39f9e6 adds safe personal OAuth error classification; focused tests, including upstream OAuth concurrency, compilation and lint passed ([run 48016140314](https://github.com/Estcool9/mcphub/actions/runs/48016140314)); check its image job separately. Review and merge both topic branches before launching candidate publication. No stable image or production migration is authorized by CI alone.
+
+## Official GitHub full-tool catalogue (2026-12-08)
+
+The registration manifest now uses the documented GitHub remote full-tool endpoint `https://api.githubcopilot.com/mcp/x/all`. Offline tests and disposable API checks cover the updated exact URL. No live MCPHub server or ChatGPT plugin permission was changed; existing connections require an administrator to update the endpoint and verify individual consent. All existing access controls remain in effect. See integrations/github/README.md for migration and the official image alternative.

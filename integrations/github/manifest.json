@@ -9,7 +9,7 @@
   "deployment": "remote",
   "registration": {
     "type": "streamable-http",
-    "url": "https://api.githubcopilot.com/mcp/",
+    "url": "https://api.githubcopilot.com/mcp/x/all",
     "enabled": false,
     "visibility": "private",
     "oauth": {

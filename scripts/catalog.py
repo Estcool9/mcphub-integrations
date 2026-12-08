@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ID = re.compile(r"[a-z][a-z0-9-]{0,62}\Z")
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 EXPECTED = {
-    "type": "streamable-http", "url": "https://api.githubcopilot.com/mcp/",
+    "type": "streamable-http", "url": "https://api.githubcopilot.com/mcp/x/all",
     "enabled": False, "visibility": "private", "oauth": {"identityMode": "personal"},
     "tags": ["github", "optional"],
     "repositoryUrl": "https://github.com/github/github-mcp-server",

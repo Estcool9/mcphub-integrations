@@ -64,7 +64,7 @@ def main():
         raise RuntimeError("Registration is not disabled/private")
     if config.get("oauth", {}).get("identityMode") != "personal":
         raise RuntimeError("Personal OAuth configuration was not retained")
-    if config.get("url") != "https://api.githubcopilot.com/mcp/":
+    if config.get("url") != "https://api.githubcopilot.com/mcp/x/all":
         raise RuntimeError("Unexpected upstream URL")
     print("Disposable API registration verified; no provider credentials or real accounts used.")
 

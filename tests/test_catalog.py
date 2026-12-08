@@ -16,6 +16,8 @@ class CatalogueTests(unittest.TestCase):
         self.assertIs(p["enabled"], False)
         self.assertEqual(p["visibility"], "private")
         self.assertEqual(p["oauth"], {"identityMode": "personal"})
+        self.assertEqual(p["url"], "https://api.githubcopilot.com/mcp/x/all")
+        self.assertNotIn("headers", p)
 
     def test_unsafe_configs_rejected(self):
         for key, value in [("enabled", True), ("enabled", 0), ("visibility", "public"), ("url", "https://example.org/mcp"), ("oauth", {"identityMode": "shared"}), ("headers", {"Authorization": "example"})]:
