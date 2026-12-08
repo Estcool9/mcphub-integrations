@@ -43,3 +43,5 @@ Catalogue revision 6757eb9f79c8b30d72f4ff7536f166fe76a3cdb0: 14/14 offline tests
 ## 6. Maintenance
 
 Use the official image after backup and verified migration. Keep the existing fork PR for core reliability/atomic-persistence regression fixes and propose them upstream separately. Only deploy a custom image if a reproduced issue cannot be solved through supported settings and the official version fails acceptance; retire the custom image once upstream releases pass the same checks. Keep separate containers only for actual service lifecycles, not for each marketplace listing. Watchtower updates long-running registry images; npm/PyPI packages require explicit version updates, and hosted remote services are managed by their provider. Do not switch a working installation until custom OAuth/Overleaf compatibility and rollback have been verified.
+
+For the target browser-only onboarding experience, see [One URL per connector](one-url.md). Marketplace installation does not replace provider OAuth or a verified multi-user runtime.

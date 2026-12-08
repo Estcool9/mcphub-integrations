@@ -40,3 +40,7 @@ Inspected upstream v1.3.8 at 68bddaa9272e2ab558efb965cee5d10b2694116a and querie
 ### Native import evidence
 
 Revision 6757eb9f79c8b30d72f4ff7536f166fe76a3cdb0: 14 offline tests passed and the actual template import, duplicate skip and restart persistence succeeded on a disposable `samanhappy/mcphub:1.3.8` container. It ran without network, real credentials or production mounts and was removed. The hosted MCPHub Registry supports reviewed community submissions after sign-in; official MCP Registry uses its separate namespace publisher. No submission yet. No production service was replaced.
+
+## One-URL architecture (2026-12-08)
+
+Added docs/one-url.md, a read-only OAuth endpoint preflight and seven unit tests. The checker does not register clients or use credentials. The target is direct Google/Overleaf OAuth with official Hub optional. Existing bridge is not a standalone remote OAuth server; require supported provider identity integration and live acceptance before replacement. Verify CI and run the preflight against operator-owned endpoints; never publish private addresses or session data.

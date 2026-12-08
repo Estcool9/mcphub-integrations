@@ -30,3 +30,9 @@
 - [ ] Publish a distinct adapter to the official Registry only after package ownership, release and live-account validation. Do not duplicate existing listings.
 - [ ] Prefer official image after staged regression/compatibility checks; maintain the fork only while a confirmed core bug requires it.
 - [ ] Add bilingual end-to-end quick starts, release notes, contributor templates and anonymous diagnostic export.
+
+## One-URL acceptance (priority)
+- [ ] Verify endpoint discovery/PKCE using the read-only OAuth preflight and record CI evidence.
+- [ ] Google: real account selection, consent, link isolation, refresh/revoke/restart; preserve current endpoint and issuer.
+- [ ] Overleaf: supported provider login and independent remote OAuth transport, no additional visible Hub account; two real test accounts and cross-user denial before replacing existing bridge.
+- [ ] Official MCPHub migration after the two routes are independent and core regressions are resolved.

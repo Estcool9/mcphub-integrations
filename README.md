@@ -36,3 +36,7 @@ The planner is offline and never installs software. For GitHub only, an optional
 See [compatibility](docs/compatibility.md), [architecture](docs/architecture.md), [security](SECURITY.md), [maintenance](docs/maintenance.md) and [contributing](CONTRIBUTING.md). This project is independent, not affiliated with MCPHub, Google, GitHub or Overleaf. Each upstream component retains its own license and terms. New code here is MIT-licensed.
 
 No automatic writes to remote repositories, account data or existing MCPHub configurations. CI for this project is not a substitute for missing MCP operations.
+
+### One-URL remote connectors
+
+See [the definitive one-URL architecture and read-only OAuth preflight](docs/one-url.md). Existing native marketplace remains the default; no second gateway or mandatory fork.
