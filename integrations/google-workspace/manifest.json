@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "google-workspace",
+  "name": "Google Workspace",
+  "status": "recipe",
+  "source": "https://github.com/taylorwilsdon/google_workspace_mcp",
+  "version": "v2.9.0",
+  "revision": "175571232c6921a396b2dc76c975667732f7f7dc",
+  "authentication": "native-oauth",
+  "deployment": "container",
+  "instructions": "integrations/google-workspace/README.md"
+}

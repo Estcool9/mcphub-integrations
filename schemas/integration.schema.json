@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Optional integration manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "status",
+    "source",
+    "version",
+    "authentication",
+    "deployment",
+    "instructions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "recipe",
+        "reference",
+        "verified"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^https://github\\\\.com/"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "authentication": {
+      "enum": [
+        "personal-oauth",
+        "native-oauth",
+        "personal-binding"
+      ]
+    },
+    "deployment": {
+      "enum": [
+        "remote",
+        "container",
+        "reference-adapter"
+      ]
+    },
+    "instructions": {
+      "type": "string",
+      "pattern": "^integrations/[a-z][a-z0-9-]{0,62}/README\\\\.md$"
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "url",
+        "enabled",
+        "visibility",
+        "oauth",
+        "tags",
+        "repositoryUrl",
+        "documentationUrl"
+      ],
+      "properties": {
+        "type": {
+          "const": "streamable-http"
+        },
+        "url": {
+          "const": "https://api.githubcopilot.com/mcp/"
+        },
+        "enabled": {
+          "const": false
+        },
+        "visibility": {
+          "const": "private"
+        },
+        "oauth": {
+          "const": {
+            "identityMode": "personal"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repositoryUrl": {
+          "const": "https://github.com/github/github-mcp-server"
+        },
+        "documentationUrl": {
+          "const": "https://github.com/github/github-mcp-server"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "remote"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "const": "github"
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "revision"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "registration"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "const": "github"
+          },
+          "authentication": {
+            "const": "personal-oauth"
+          },
+          "deployment": {
+            "const": "remote"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+services:
+  workspace:
+    profiles: [google-workspace]
+    build:
+      context: https://github.com/taylorwilsdon/google_workspace_mcp.git#175571232c6921a396b2dc76c975667732f7f7dc
+    image: workspace-mcp-local:2.9.0
+    restart: unless-stopped
+    entrypoint: ["/app/.venv/bin/python", "main.py"]
+    command: ["--transport", "streamable-http", "--tool-tier", "core", "--tools", "gmail", "drive", "calendar", "--read-only"]
+    environment:
+      PORT: "8000"
+      WORKSPACE_MCP_HOST: "0.0.0.0"
+      MCP_ENABLE_OAUTH21: "true"
+      GOOGLE_OAUTH_CLIENT_ID: "${GOOGLE_OAUTH_CLIENT_ID:?set privately}"
+      GOOGLE_OAUTH_CLIENT_SECRET: "${GOOGLE_OAUTH_CLIENT_SECRET:?set privately}"
+      WORKSPACE_EXTERNAL_URL: "${WORKSPACE_EXTERNAL_URL:?set HTTPS origin}"
+      GOOGLE_OAUTH_REDIRECT_URI: "${GOOGLE_OAUTH_REDIRECT_URI:?set registered callback}"
+    ports:
+      - "127.0.0.1:${WORKSPACE_LOCAL_PORT:-8000}:8000"
+    volumes:
+      - workspace-credentials:/app/store_creds
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+volumes:
+  workspace-credentials:

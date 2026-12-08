@@ -1,0 +1,22 @@
+name: Catalogue CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 scripts/catalog.py validate
+      - run: python3 -m unittest discover -s tests -v
+      - name: Validate compose recipe with dummy configuration
+        working-directory: integrations/google-workspace
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: example
+          GOOGLE_OAUTH_CLIENT_SECRET: example
+          WORKSPACE_EXTERNAL_URL: https://workspace.example.org
+          GOOGLE_OAUTH_REDIRECT_URI: https://workspace.example.org/oauth2callback
+        run: docker compose --profile google-workspace config --quiet

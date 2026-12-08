@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "github",
+  "name": "GitHub",
+  "status": "recipe",
+  "source": "https://github.com/github/github-mcp-server",
+  "version": "remote",
+  "authentication": "personal-oauth",
+  "deployment": "remote",
+  "registration": {
+    "type": "streamable-http",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "enabled": false,
+    "visibility": "private",
+    "oauth": {
+      "identityMode": "personal"
+    },
+    "tags": [
+      "github",
+      "optional"
+    ],
+    "repositoryUrl": "https://github.com/github/github-mcp-server",
+    "documentationUrl": "https://github.com/github/github-mcp-server"
+  },
+  "instructions": "integrations/github/README.md"
+}

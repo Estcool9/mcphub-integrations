@@ -1,0 +1,3 @@
+# Contributing
+
+Read [AGENTS.md](AGENTS.md) and [SECURITY.md](SECURITY.md). Create a topic branch and keep changes focused. Each integration needs a manifest, source reference, pinned version or documented remote-version policy, authentication model, documented installation and removal, read-only smoke tests, and explicit verification status. Add regression tests for failures. Run the tests from README. Use a pull request and include actual test results, unsupported cases, upgrade/rollback impact and security considerations. Propose generic gateway fixes upstream before growing the fork. Never include production data or secrets.
