@@ -9,3 +9,7 @@ The compose recipe builds the upstream v2.9.0 Dockerfile at the exact reviewed c
 5. For upgrade, review the new upstream release/commit, back up the credential volume privately, rebuild on staging, verify scopes, token refresh and rollback. `docker compose --profile google-workspace stop` stops the service without deleting credentials. Never use down -v for routine upgrades.
 
 Upstream source: https://github.com/taylorwilsdon/google_workspace_mcp/tree/175571232c6921a396b2dc76c975667732f7f7dc. Google verification requirements and service terms apply. No credentials are included here. Live tests pending.
+
+## Persistent OAuth
+
+Unlike the Linux in-memory default, this recipe explicitly enables the upstream encrypted disk OAuth proxy store inside the persistent credentials volume. Set a distinct high-entropy `FASTMCP_SERVER_AUTH_GOOGLE_JWT_SIGNING_KEY` locally, keep it stable across redeployments, and back it up separately with access restrictions. The Google prompt requests account selection and consent. Use the actual provider callback advertised by your installed OAuth server; the example callback is illustrative and must match the Google Cloud registration. Verify survival after container restart and refresh with two separate test accounts. The disk backend is single-server; do not share the same writable volume between replicas. See the [versioned upstream OAuth configuration](https://github.com/taylorwilsdon/google_workspace_mcp/blob/v2.9.0/.env.oauth21).

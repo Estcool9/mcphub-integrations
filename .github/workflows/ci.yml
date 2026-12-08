@@ -17,6 +17,7 @@ jobs:
         env:
           GOOGLE_OAUTH_CLIENT_ID: example
           GOOGLE_OAUTH_CLIENT_SECRET: example
+          FASTMCP_SERVER_AUTH_GOOGLE_JWT_SIGNING_KEY: synthetic-ci-only-not-a-real-secret
           WORKSPACE_EXTERNAL_URL: https://workspace.example.org
           GOOGLE_OAUTH_REDIRECT_URI: https://workspace.example.org/oauth2callback
         run: docker compose --profile google-workspace config --quiet
