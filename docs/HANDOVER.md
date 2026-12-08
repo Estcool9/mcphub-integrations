@@ -11,3 +11,12 @@ Next task: run offline tests, then provision an isolated MCPHub 1.3.8 test insta
 ## Evidence
 
 Catalogue commit 9fa94686478e1e6745c65347f37c6132ada68aeb: 13/13 offline Python tests succeeded on a fresh clone; [CI run](https://github.com/Estcool9/mcphub-integrations/actions/runs/48012420102) passed, including Compose configuration. Subsequent change adds explicit encrypted disk storage for native Google OAuth and account-selection consent; re-run CI. Live Google credentials and migration checks remain pending.
+
+## Additional integration checks (2026-12-08)
+
+- Google persistent storage Compose validation passed: https://github.com/Estcool9/mcphub-integrations/actions/runs/48013973755.
+- MCPHub candidate 81822621bf20f5596e3eb3dcf0dff87ad810976b passed focused tests, TypeScript, lint and isolated Docker health: https://github.com/Estcool9/mcphub/actions/runs/48015254115.
+- Overleaf adapter candidate 73d146674ab37c3e5fc441bdfca78332cc094e4e passed synthetic HTTP identity tests and both Docker builds: https://github.com/Estcool9/overleaf-mcp-quickstart/actions/runs/48015410664. The catalogue still pins the previous main revision until the portability PR is merged.
+- This catalogue change adds a real isolated dashboard API registration check against both the upstream baseline and the candidate, including denial of anonymous dashboard requests, duplicate rejection and restart persistence; it also builds the pinned Workspace image. Inspect CI results before claiming success. No provider OAuth consent is simulated as a real login.
+
+The repository review/merge operations remain gated by the GitHub confirmation interface. The candidate builds are not stable publication or a production rollout.

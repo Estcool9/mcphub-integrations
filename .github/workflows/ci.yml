@@ -21,3 +21,67 @@ jobs:
           WORKSPACE_EXTERNAL_URL: https://workspace.example.org
           GOOGLE_OAUTH_REDIRECT_URI: https://workspace.example.org/oauth2callback
         run: docker compose --profile google-workspace config --quiet
+  hub-registration:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: upstream-v1.3.8
+            source: https://github.com/samanhappy/mcphub.git#68bddaa9272e2ab558efb965cee5d10b2694116a
+          - name: community-candidate
+            source: https://github.com/Estcool9/mcphub.git#81822621bf20f5596e3eb3dcf0dff87ad810976b
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and verify disposable Hub registration and restart
+        env:
+          HUB_SOURCE: ${{ matrix.source }}
+        run: |
+          set -Eeuo pipefail
+          docker build -t catalogue-hub:test "$HUB_SOURCE"
+          export ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          echo "::add-mask::$ADMIN_PASSWORD"
+          echo "::add-mask::$JWT_SECRET"
+          trap 'docker rm -f catalogue-hub-smoke >/dev/null 2>&1 || true' EXIT
+          docker run -d --name catalogue-hub-smoke --network none -e ADMIN_PASSWORD -e JWT_SECRET -e USE_DB=false -e CATALOG_DISPOSABLE_SMOKE=1 -e MCPHUB_SETTING_PATH=/app/data/mcp_settings.json catalogue-hub:test
+          ready() {
+            for i in $(seq 1 30); do
+              if docker exec catalogue-hub-smoke node -e 'fetch("http://127.0.0.1:3000/health").then(async r=>{if(!r.ok|| (await r.json()).status!=="healthy")process.exit(1)}).catch(()=>process.exit(1))'; then
+                return 0
+              fi
+              sleep 2
+            done
+            return 1
+          }
+          ready
+          docker exec catalogue-hub-smoke mkdir -p /tmp/catalog
+          docker cp scripts catalogue-hub-smoke:/tmp/catalog/scripts
+          docker cp integrations catalogue-hub-smoke:/tmp/catalog/integrations
+          docker exec catalogue-hub-smoke python3 /tmp/catalog/scripts/verify_disposable_hub.py
+          docker restart catalogue-hub-smoke >/dev/null
+          ready
+          docker exec catalogue-hub-smoke python3 /tmp/catalog/scripts/verify_disposable_hub.py --verify-only
+  workspace-image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build pinned Workspace image and check CLI without network
+        working-directory: integrations/google-workspace
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: synthetic.apps.googleusercontent.com
+          GOOGLE_OAUTH_CLIENT_SECRET: synthetic-not-a-real-secret
+          FASTMCP_SERVER_AUTH_GOOGLE_JWT_SIGNING_KEY: synthetic-ci-only-not-a-real-signing-key
+          WORKSPACE_EXTERNAL_URL: https://workspace.example.org
+          GOOGLE_OAUTH_REDIRECT_URI: https://workspace.example.org/oauth2callback
+        run: |
+          set -Eeuo pipefail
+          docker compose --profile google-workspace build workspace
+          docker run --rm --network none --entrypoint /app/.venv/bin/python workspace-mcp-local:2.9.0 main.py --help >/dev/null
+          echo "Pinned Google Workspace image built and CLI imported successfully. OAuth consent remains a manual test." >> "$GITHUB_STEP_SUMMARY"
