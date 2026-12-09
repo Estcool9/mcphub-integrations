@@ -8,7 +8,7 @@ Marketplace-first compatibility recipes and an optional, dependency-free install
 
 ## Quick start (official MCPHub)
 
-**No fork or additional marketplace is required.** Start with [the native Marketplace guide](docs/marketplace.md). For GitHub, [download the native JSON template](templates/github-personal.json) and import it in **Groups → Import template**. Configure your own OAuth before enabling. Google Workspace and Overleaf have existing official-registry entries; shared OAuth deployments need their own validated recipes.
+**No fork or additional marketplace is required.** Start with [the native Marketplace guide](docs/marketplace.md). For GitHub, [download the native JSON template](templates/github-personal.json) and import it in **Groups → Import template**. Configure your own OAuth before enabling. Google Workspace and Overleaf have existing official-registry entries; shared OAuth deployments need their own validated recipes. For optional automatic multi-user linking on self-hosted Overleaf, see the [dedicated community guide](integrations/overleaf/README.md).
 
 ## Optional operator CLI
 
@@ -31,7 +31,7 @@ The planner is offline and never installs software. For GitHub only, an optional
 | --- | --- | --- |
 | [GitHub](integrations/github/README.md) | Official remote MCP, personal OAuth | Registration recipe |
 | [Google Workspace](integrations/google-workspace/README.md) | Independent native OAuth server | Pinned Docker build recipe |
-| [Overleaf](integrations/overleaf/README.md) | Existing portable gateway and per-user bridge | Reference adapter |
+| [Overleaf](integrations/overleaf/README.md) | Personal stdio or optional automatic linking with the community fork | Operator-tested reference adapter |
 
 See [compatibility](docs/compatibility.md), [architecture](docs/architecture.md), [security](SECURITY.md), [maintenance](docs/maintenance.md) and [contributing](CONTRIBUTING.md). This project is independent, not affiliated with MCPHub, Google, GitHub or Overleaf. Each upstream component retains its own license and terms. New code here is MIT-licensed.
 

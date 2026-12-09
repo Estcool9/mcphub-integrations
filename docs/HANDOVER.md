@@ -44,3 +44,7 @@ Revision 6757eb9f79c8b30d72f4ff7536f166fe76a3cdb0: 14 offline tests passed and t
 ## One-URL architecture (2026-12-08)
 
 Added docs/one-url.md, a read-only OAuth endpoint preflight and seven unit tests. The checker does not register clients or use credentials. The target is direct Google/Overleaf OAuth with official Hub optional. Existing bridge is not a standalone remote OAuth server; require supported provider identity integration and live acceptance before replacement. Verify CI and run the preflight against operator-owned endpoints; never publish private addresses or session data.
+
+## 2026-12-09 — self-hosted Overleaf automatic linking
+
+The operator reported successful operation after the coordinated provisioning and consent fixes. Reference pin updated to 618ed66afbc3bdae4ee99f521045ee9179564cdc; [installation guide](https://github.com/Estcool9/overleaf-mcp-quickstart/blob/618ed66afbc3bdae4ee99f521045ee9179564cdc/docs/QUICKSTART-MCPHUB.md). The matching hub correction is 97303544f00140b673ccdccd3c8b61dfc823c473; bridge auth/consent pair 49b706fd4466501a2eb452aa92f63403ba9d9dc7. Public checkout passed 12 bridge unit tests, Python/shell/JSON syntax and both Docker Compose configuration checks using dummy values. Documentation only in this catalogue; no deployment changes, no automatic registration, no stable or official marketplace publication. Independent end-to-end isolation checks remain outstanding. Keep status reference and do not duplicate the existing upstream Registry listing.

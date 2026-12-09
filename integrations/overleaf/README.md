@@ -1,11 +1,25 @@
 # Overleaf Remote MCP Gateway
 
-Keep the existing [overleaf-mcp-quickstart](https://github.com/Estcool9/overleaf-mcp-quickstart) as the single source of integration code. It wraps the unofficial [overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp). Use the pinned adapter revision 73cbf700c3ad2bb786147e8008953e6ea8685622.
+The [Overleaf Remote MCP Gateway](https://github.com/Estcool9/overleaf-mcp-quickstart) remains the single source of the integration code. It wraps the independent, unofficial [overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp) tools package.
 
-## Standalone mode
-Follow its README and server/Dockerfile for a stdio-capable host. A host must inject a private per-user session and isolate the process; a shared global cookie is not supported. Use the upstream login flow for local single-user operation.
+**[Self-hosted multi-user installation guide](https://github.com/Estcool9/overleaf-mcp-quickstart/blob/618ed66afbc3bdae4ee99f521045ee9179564cdc/docs/QUICKSTART-MCPHUB.md)**
 
-## MCPHub mode
-Read the adapter's [bridge instructions](https://github.com/Estcool9/overleaf-mcp-quickstart/blob/73cbf700c3ad2bb786147e8008953e6ea8685622/bridge/README.md). Build the bridge from source and configure an operator-owned hub URL, public hub origin and supported Overleaf origin. Replace example deployment settings with your own; do not blindly deploy a reference Compose file. Expose only approved HTTPS callback routes, keep the bridge private, install the launcher in the hub data directory and configure per-user encrypted credential bindings. The callback arrangement requires a compatible Overleaf deployment; do not promise seamless public Overleaf.com authorization without verifying it.
+## Choose a mode
 
-Verify two distinct test principals and project listings, session expiry, revocation, unauthorized denial, and process isolation. No project edits in smoke tests. To remove, disable the route, revoke only its own bindings and stop the bridge; retain backup according to your security policy. No duplicated source or separate fork of Overleaf tools is needed. Live compatibility against 1.3.8 pending.
+- **Local / personal:** install the upstream stdio server from the existing registry or use its local login instructions. No community fork is required.
+- **Manual shared-host linking:** an operator provisions individual MCPHub accounts and uses the compatible bridge with a separate binding and process per user.
+- **Automatic shared self-hosted Overleaf:** use the matching community MCPHub fork and the reference adapter. Users sign in with their own Overleaf accounts and approve OAuth through one remote connector URL, such as `https://mcp.example.org/mcp/overleaf`. The hub creates a restricted identity without opening public registration.
+
+Automatic linking requires a self-hosted Overleaf HTTPS origin and reverse proxy controlled by the operator, a single MCPHub JSON/file-mode instance and the matching source builds. It is not a native OAuth integration for Overleaf.com.
+
+## Reference versions and setup
+
+The catalogue pins adapter revision [618ed66a](https://github.com/Estcool9/overleaf-mcp-quickstart/tree/618ed66afbc3bdae4ee99f521045ee9179564cdc). The guide identifies the matching authentication/consent source pair and includes generic Compose and server configuration examples. Follow that guide instead of copying an existing deployment. Protect secrets, preserve credentials and verify the private provisioning channel and resource scope.
+
+The operator reported a working installation after the 2026-12-09 consent update. The reference deployment observed two separate restricted identities with two personal encrypted bindings. The 12 bridge tests and Compose configuration checks passed on the updated public checkout. Independent end-to-end account and project isolation checks remain a requirement for each new deployment. Official MCPHub v1.3.8 compatibility is not claimed for automatic mode.
+
+## Acceptance and removal
+
+Verify each user's own read-only project listings and deny other resources; test reconnect, expiry, revocation and rollback. No project edits in initial smoke tests. To remove the adapter, disable its route and automatic mode, revoke only the intended users' grants or bindings, and stop the bridge after preserving the backup. Do not remove unrelated accounts or replace the hub's data.
+
+This is a community reference adapter, not a second registry entry, stable release, or officially accepted upstream integration.

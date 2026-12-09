@@ -8,7 +8,7 @@ Catalogue communautaire d'intégrations facultatives pour [MCPHub officiel](http
 
 Dans MCPHub, ouvre **Market → Registry (Official)** et cherche `io.github.github/github-mcp-server`, `io.github.mhmdaskari/overleaf-web-mcp` ou `io.github.taylorwilsdon/workspace-mcp`. [Guide détaillé et limites](docs/marketplace.md).
 
-Pour GitHub : [télécharger le modèle JSON](templates/github-personal.json), puis **Groups → Import template**. Le serveur est privé et désactivé ; configure OAuth personnel puis active-le. Google et Overleaf multi-utilisateurs gardent leurs procédures séparées. Aucun fork n'est nécessaire pour installer les connecteurs.
+Pour GitHub : [télécharger le modèle JSON](templates/github-personal.json), puis **Groups → Import template**. Le serveur est privé et désactivé ; configure OAuth personnel puis active-le. Google et Overleaf multi-utilisateurs gardent leurs procédures séparées. Aucun fork n'est nécessaire pour installer les connecteurs personnels du Registry. La [connexion automatique à Overleaf auto-hébergé](integrations/overleaf/README.md) utilise en revanche le fork communautaire compatible.
 
 ## CLI facultative
 

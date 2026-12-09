@@ -10,7 +10,8 @@
 - [x] Google: build pinned upstream Dockerfile and check CLI in isolation.
 - [ ] Google: configure native OAuth HTTPS with test Google Cloud project; verify two distinct users, separate accounts, token refresh, revoke/reconnect, scopes and redirects.
 - [x] Overleaf: build both images and test synthetic HTTP callbacks on the portability branch.
-- [ ] Overleaf: merge branch, update pin and verify live callback and two independent principals on a supported test instance. Keep the two modes in one repo.
+- [x] Overleaf: merge the adapter updates, update the reference pin and publish the English quickstart, with an operator-reported successful deployment and two distinct restricted identities observed.
+- [ ] Overleaf: independently repeat complete two-account project-level isolation, expiry, revocation and compatibility checks. Keep manual and automatic modes in one repo.
 - [ ] GitHub: compare official modern and legacy negotiation; test catalog discovery outage and permission denial; merge a disposable PR with expected HEAD SHA; verify exactly one write.
 - [ ] Implement missing GitHub admin operations as a separately authenticated native MCP server, with per-operation schemas, least privilege, dry-run where meaningful and tests. No GitHub Actions workaround.
 - [ ] Add further integrations only with maintainers and acceptance tests.
@@ -34,5 +35,6 @@
 ## One-URL acceptance (priority)
 - [ ] Verify endpoint discovery/PKCE using the read-only OAuth preflight and record CI evidence.
 - [ ] Google: real account selection, consent, link isolation, refresh/revoke/restart; preserve current endpoint and issuer.
-- [ ] Overleaf: supported provider login and independent remote OAuth transport, no additional visible Hub account; two real test accounts and cross-user denial before replacing existing bridge.
+- [x] Overleaf: opt-in self-hosted login and OAuth handoff without a separate visible hub account, implemented and reported working on one deployment.
+- [ ] Overleaf: independently verify cross-user project denial and evaluate a generic upstream integration hook; keep the supported-host restriction explicit.
 - [ ] Official MCPHub migration after the two routes are independent and core regressions are resolved.

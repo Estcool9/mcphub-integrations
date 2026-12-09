@@ -5,7 +5,7 @@
   "status": "reference",
   "source": "https://github.com/Estcool9/overleaf-mcp-quickstart",
   "version": "commit",
-  "revision": "73cbf700c3ad2bb786147e8008953e6ea8685622",
+  "revision": "618ed66afbc3bdae4ee99f521045ee9179564cdc",
   "authentication": "personal-binding",
   "deployment": "reference-adapter",
   "instructions": "integrations/overleaf/README.md"
